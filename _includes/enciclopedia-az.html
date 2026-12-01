@@ -1,0 +1,95 @@
+{%- comment -%}
+GUIDA-SVILUPPO: ENCICLOPEDIA A-Z dei giochi (collezione `giochi`, cartella _giochi/). Usato da _pages/enciclopedia.md.
+LEGGE: site.giochi della lingua della pagina (campo lang). Ordine = titolo in minuscolo, oppure `sort_title` del front matter se presente
+(serve per saltare gli articoli: "The Legend of Zelda" -> sort_title: "legend of zelda, the"). Cifre in un gruppo "0-9" all'inizio,
+simboli/accenti in un gruppo "#" in fondo. Barra delle lettere: lettere senza giochi sono spente (non cliccabili), come fanno Giant Bomb e Wikipedia.
+COME FUNZIONA (solo Liquid, nessun plugin): pass 1 costruisce una riga per gioco "chiave||id-gruppo||titolo||url||anno||piattaforme" con prefisso di
+ordine (0 cifre, 1 lettere, 2 altri), poi `sort`; pass 2 stampa una sezione per ogni cambio di gruppo.
+NON TOCCARE: gli id delle sezioni (l-09, l-a ... l-z, l-altri) usati dalla barra e dal JS di ricerca in fondo.
+{%- endcomment -%}
+{%- assign entries = site.giochi | where: "lang", page.lang -%}
+{%- assign az = "abcdefghijklmnopqrstuvwxyz" -%}
+{%- assign digits = "0123456789" -%}
+{%- assign rows = "" | split: "" -%}
+{%- assign present = "," -%}
+{%- for g in entries -%}
+  {%- assign k = g.sort_title | default: g.title | downcase | strip -%}
+  {%- assign c = k | slice: 0 -%}
+  {%- if digits contains c -%}
+    {%- assign gid = "09" -%}{%- assign pre = "0" -%}
+  {%- elsif az contains c -%}
+    {%- assign gid = c -%}{%- assign pre = "1" -%}
+  {%- else -%}
+    {%- assign gid = "altri" -%}{%- assign pre = "2" -%}
+  {%- endif -%}
+  {%- assign pl = g.piattaforme | join: ", " -%}
+  {%- capture row -%}{{ pre }}{{ k }}||{{ gid }}||{{ g.title }}||{{ g.url | relative_url }}||{{ g.anno }}||{{ pl }}{%- endcapture -%}
+  {%- assign rows = rows | push: row -%}
+  {%- capture present_add -%}{{ gid }},{%- endcapture -%}
+  {%- unless present contains present_add -%}{%- assign present = present | append: present_add -%}{%- endunless -%}
+{%- endfor -%}
+{%- assign rows = rows | sort -%}
+{%- assign ids = "09,a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z,altri" | split: "," -%}
+
+<div class="gc-az" id="gc-az-top">
+  <p class="gc-az-count"><strong>{{ entries | size }}</strong> {% if entries.size == 1 %}gioco{% else %}giochi{% endif %} in ordine alfabetico</p>
+
+  <label class="gc-az-search">
+    <span class="gc-az-sr">Cerca un gioco</span>
+    <input type="search" id="gc-az-q" placeholder="Cerca un gioco..." autocomplete="off">
+  </label>
+
+  <nav class="gc-az-bar" aria-label="Indice alfabetico">
+    {%- for id in ids -%}
+      {%- capture needle -%},{{ id }},{%- endcapture -%}
+      {%- if id == "09" -%}{%- assign lab = "0-9" -%}{%- elsif id == "altri" -%}{%- assign lab = "#" -%}{%- else -%}{%- assign lab = id | upcase -%}{%- endif -%}
+      {%- if present contains needle -%}
+        <a href="#l-{{ id }}" class="gc-az-on">{{ lab }}</a>
+      {%- else -%}
+        <span class="gc-az-off" aria-hidden="true">{{ lab }}</span>
+      {%- endif -%}
+    {%- endfor -%}
+  </nav>
+
+  {%- if entries.size == 0 -%}
+    <p>Nessun gioco ancora in elenco.</p>
+  {%- endif -%}
+
+  {%- assign cur = "" -%}
+  {%- for row in rows -%}
+    {%- assign p = row | split: "||" -%}
+    {%- assign gid = p[1] -%}
+    {%- if gid != cur -%}
+      {%- unless cur == "" -%}</ul></section>{%- endunless -%}
+      {%- if gid == "09" -%}{%- assign lab = "0-9" -%}{%- elsif gid == "altri" -%}{%- assign lab = "#" -%}{%- else -%}{%- assign lab = gid | upcase -%}{%- endif -%}
+<section class="gc-az-sec" id="l-{{ gid }}" data-sec>
+  <h2 class="gc-az-h">{{ lab }} <a class="gc-az-up" href="#gc-az-top" title="Torna all'indice">su</a></h2>
+  <ul class="gc-az-list">
+      {%- assign cur = gid -%}
+    {%- endif %}
+    <li data-t="{{ p[2] | downcase | escape }}"><a href="{{ p[3] }}">{{ p[2] }}</a>{% if p[4] != "" or p[5] != "" %} <span class="gc-az-meta">{{ p[4] }}{% if p[4] != "" and p[5] != "" %} &middot; {% endif %}{{ p[5] }}</span>{% endif %}</li>
+  {%- endfor -%}
+  {%- unless cur == "" -%}</ul></section>{%- endunless -%}
+  <p class="gc-az-none" id="gc-az-none" hidden>Nessun gioco trovato.</p>
+</div>
+
+<script>
+/* Filtro di ricerca dell'enciclopedia: nasconde i giochi che non contengono il testo e le lettere rimaste vuote. Non legge nulla dal server. */
+(function(){
+  var q=document.getElementById('gc-az-q'); if(!q) return;
+  var secs=[].slice.call(document.querySelectorAll('[data-sec]'));
+  var none=document.getElementById('gc-az-none');
+  q.addEventListener('input',function(){
+    var t=q.value.trim().toLowerCase(), tot=0;
+    secs.forEach(function(s){
+      var n=0;
+      [].slice.call(s.querySelectorAll('li')).forEach(function(li){
+        var ok=!t||li.getAttribute('data-t').indexOf(t)>-1;
+        li.hidden=!ok; if(ok) n++;
+      });
+      s.hidden=(n===0); tot+=n;
+    });
+    if(none) none.hidden=(tot>0);
+  });
+})();
+</script>

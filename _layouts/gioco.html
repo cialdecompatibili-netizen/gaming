@@ -1,0 +1,9 @@
+---
+layout: single
+---
+{%- comment -%}
+GUIDA-SVILUPPO: layout della scheda di un gioco (collezione `giochi`, cartella _giochi/). Estende "single": stampa la scheda dati
+(_includes/gioco-scheda.html, legge il front matter) e poi il testo della pagina. Per aggiungere un campo: front matter + gioco-scheda.html.
+{%- endcomment -%}
+{% include gioco-scheda.html %}
+{{ content }}

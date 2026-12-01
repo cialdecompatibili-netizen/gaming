@@ -81,3 +81,22 @@
 @media(max-width:900px){.gc-hero-in,.gc-2c,.gc-det{grid-template-columns:1fr}.gc-grid,.gc-plat{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.gc-grid,.gc-plat{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.gc *{transition:none!important}}
+
+/* ENCICLOPEDIA A-Z (_includes/enciclopedia-az.html, _includes/gioco-scheda.html). Colori dal tema: --gc-acc. */
+.gc-az-count{margin:0 0 .6rem;opacity:.8}
+.gc-az-sr{position:absolute;left:-9999px}
+.gc-az-search input{width:100%;max-width:26rem;padding:.55rem .8rem;border:1px solid rgba(128,128,128,.4);border-radius:8px;background:transparent;color:inherit;font:inherit}
+.gc-az-bar{display:flex;flex-wrap:wrap;gap:.25rem;margin:1rem 0 1.5rem;position:sticky;top:0;z-index:5;padding:.5rem 0;background:var(--global-bg-color,#fff)}
+.gc-az-bar a,.gc-az-bar span{min-width:2rem;text-align:center;padding:.3rem .45rem;border-radius:6px;font-weight:600;line-height:1.2;text-decoration:none}
+.gc-az-bar a.gc-az-on{background:var(--gc-acc,#0b6cf0);color:#fff}
+.gc-az-bar a.gc-az-on:hover{filter:brightness(1.12)}
+.gc-az-bar span.gc-az-off{opacity:.3}
+.gc-az-sec{margin:0 0 1.6rem;scroll-margin-top:4.5rem}
+.gc-az-h{margin:0 0 .5rem;padding-bottom:.25rem;border-bottom:2px solid var(--gc-acc,#0b6cf0);display:flex;justify-content:space-between;align-items:baseline}
+.gc-az-up{font-size:.7rem;font-weight:400;opacity:.6}
+.gc-az-list{list-style:none;margin:0;padding:0;columns:3 14rem;column-gap:2rem}
+.gc-az-list li{break-inside:avoid;padding:.2rem 0}
+.gc-az-meta{opacity:.65;font-size:.85em}
+.gc-az-back{margin:0 0 .8rem}
+.gc-scheda{width:auto;min-width:16rem;margin:0 0 1.2rem}
+.gc-scheda th{text-align:left;padding-right:1.2rem;font-weight:600;white-space:nowrap}

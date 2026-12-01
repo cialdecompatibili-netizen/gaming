@@ -93,6 +93,10 @@ collections:
   progetti:
     output: true
     permalink: /progetti/:name/
+  # giochi = ENCICLOPEDIA dei videogiochi (cartella _giochi/, layout gioco, indice A-Z in /enciclopedia/)
+  giochi:
+    output: true
+    permalink: /enciclopedia/:name/
 
 # _pages/ contiene le pagine del sito (il tema non le vede se non e' elencata qui).
 include:
@@ -164,6 +168,13 @@ defaults:
       author_profile: false
       read_time: true
       share: true
+  - scope:
+      path: ""
+      type: giochi
+    values:
+      layout: gioco
+      author_profile: false
+      classes: wide
   - scope:
       path: ""
       type: progetti

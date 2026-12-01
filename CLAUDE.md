@@ -127,3 +127,9 @@ Tutto da Desktop Commander sul PC di Mirco, con Python. Il connettore GitHub non
 - Si ferma se la repo ha modifiche non committate (foto_sito fa `git add -A`): committarle o usare `--forza`. Se la foto manca non pubblica nulla e lo dice. Opzioni: `--no-foto`, `--no-push`, `--no-api` (watcher Chrome).
 - La foto va online subito: guardarla DOPO su `assets/images/prodotti/<id>.webp` o sul sito e rifarla con `foto_sito.py --repo . --ids <id> --extra "..."` se non va. Dare a Mirco solo l'URL online della categoria e del prodotto.
 - Copia del template: l'originale e' `Desktop\gemini_auto\core\prodotto.py`; se si corregge uno, allineare l'altro.
+
+## Enciclopedia dei giochi A-Z (01/12/2026, provata su gaming)
+- Collezione `giochi` (`_giochi/*.md`, layout `gioco`, permalink `/enciclopedia/:name/`) + pagina indice `_pages/enciclopedia.md` che include `_includes/enciclopedia-az.html` (barra A-Z con 0-9 e #, lettere vuote spente, ricerca live, sezioni per lettera). Scheda dati in `_includes/gioco-scheda.html` (front matter: anno, sviluppatore, editore, piattaforme, generi).
+- Ordine alfabetico in solo Liquid: riga `prefisso+chiave||gruppo||titolo||url||...` + `sort` + una sola passata. Articoli ignorati con `sort_title` (es. `legend of zelda, the`). Nuovo gioco = un solo file in `_giochi/`, niente altro da toccare.
+- Test senza build locale: `pip install python-liquid pyyaml`, registrare `push` e `where` come filtri e renderizzare l'include con gli esempi (le lettere devono uscire in ordine e `The ...` sotto la lettera giusta).
+- Controllo `if "x:" not in file` per le patch ai config: una parola nella description puo' bloccarle, cercare `\n  chiave:`.

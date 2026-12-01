@@ -1,0 +1,16 @@
+{%- comment -%}
+GUIDA-SVILUPPO: scheda dati di un gioco. Legge dal front matter: anno, piattaforme (lista), sviluppatore, editore, generi (lista).
+Un campo vuoto = riga non mostrata. Il link riporta all'indice A-Z sulla lettera del gioco (ref: enciclopedia).
+{%- endcomment -%}
+{%- assign k = page.sort_title | default: page.title | downcase | strip -%}
+{%- assign c = k | slice: 0 -%}
+{%- if "0123456789" contains c -%}{%- assign gid = "09" -%}{%- elsif "abcdefghijklmnopqrstuvwxyz" contains c -%}{%- assign gid = c -%}{%- else -%}{%- assign gid = "altri" -%}{%- endif -%}
+{%- capture back -%}{% include url-ref.html ref="enciclopedia" %}{%- endcapture -%}
+<p class="gc-az-back"><a href="{{ back | strip }}#l-{{ gid }}">&larr; Enciclopedia dei giochi</a></p>
+<table class="gc-scheda">
+  {%- if page.anno %}<tr><th>Anno</th><td>{{ page.anno }}</td></tr>{% endif -%}
+  {%- if page.sviluppatore %}<tr><th>Sviluppatore</th><td>{{ page.sviluppatore }}</td></tr>{% endif -%}
+  {%- if page.editore %}<tr><th>Editore</th><td>{{ page.editore }}</td></tr>{% endif -%}
+  {%- if page.piattaforme %}<tr><th>Piattaforme</th><td>{{ page.piattaforme | join: ", " }}</td></tr>{% endif -%}
+  {%- if page.generi %}<tr><th>Genere</th><td>{{ page.generi | join: ", " }}</td></tr>{% endif -%}
+</table>
